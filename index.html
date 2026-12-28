@@ -11,6 +11,7 @@
 <style>
 :root{--sans:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",sans-serif;--serif:"Noto Serif KR","Noto Serif CJK KR",Georgia,serif}
 *{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:#eceeea;color:#1d211c;font-family:var(--sans);line-height:1.4;word-break:keep-all}
 button,select,input{font:inherit;color:inherit}
 :focus-visible{outline:2px solid #1473e6;outline-offset:2px}
@@ -205,7 +206,75 @@ button,select,input{font:inherit;color:inherit}
 #help .note h3{margin:0 0 2px;font-size:13px;color:#3d4a35}
 #help .btn{display:block;width:100%;min-height:46px;font-size:15px}
 @media (prefers-reduced-motion:reduce){#help[open]{animation:none}}
-@media (max-width:700px){#help .hb{padding:22px 20px 18px}#help .hf{padding:12px 20px 16px}.bar{padding:8px 12px}.bar h1{margin-right:6px}.bar .sub .btn{padding:0 6px;font-size:11.500px}.bar .acts{flex-basis:100%;justify-content:flex-end}.btn{padding:0 10px}}
+#shot{width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 24px);padding:18px;border:0;border-radius:20px;background:#fbfcfa;color:#262b24;overflow:auto}
+#shot::backdrop{background:rgba(32,38,30,.5)}
+#shot img{display:block;width:100%;max-height:62vh;object-fit:contain;-webkit-touch-callout:default}
+.tip{margin:10px 0 0;text-align:center;font-size:13px;color:#565d51}
+#mock .tip{display:none}
+#shot .mf{display:grid;grid-template-columns:1fr 2fr;gap:8px;margin-top:14px}
+#shot .btn{min-height:48px;font-size:15px}
+/* ── 휴대폰: 그림을 위에, 정보를 아래에 크게 (저장할 때는 PC 배치 그대로) ── */
+@media (max-width:700px){
+.bar{position:static;padding:10px 12px 0;gap:8px 4px}
+.bar h1{margin-right:auto;font-size:17px;font-weight:700}
+.bar .sub{margin:0}
+.bar .sub .btn{min-height:40px;padding:0 6px;font-size:12px}
+.bar .acts{flex-basis:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.bar .acts .btn{min-height:46px;padding:0 4px;font-size:14px;font-weight:600;border-radius:12px;background:#fff}
+.bar .acts .btn.primary{background:#1d211c}
+#cards{flex-direction:column;align-items:center;gap:36px;padding:14px 0 40px}
+.frame{width:518px;padding:0 0 22px}
+.card{width:518px;height:auto;padding:912px 0 28px;box-shadow:0 12px 28px rgba(38,46,36,.18)}
+.top{font-size:20px}
+.col{position:relative;left:auto;top:auto;height:auto;margin-left:18.080px;zoom:1.32768}
+.pring{zoom:1.32768;left:12.080px;top:684.900px}
+.hold[data-kind=photo]{zoom:1.32768;left:18.080px;top:690.900px}
+.hold[data-kind=photo] .pick{font-size:14px}
+.hold[data-kind=body] .pick{font-size:22px}
+.mine .hold[data-kind=body] .pick{width:170px;height:62px;left:150px;border-radius:31px;font-size:20px}
+.pop{left:24px!important;width:470px;padding:22px;border-radius:18px;font-size:23px}
+.pop .gr{gap:8px}
+.pop button{height:64px;border-radius:12px;font-size:22px}
+.pop label{margin:18px 0}
+.pop input{width:140px;height:62px;padding:0 16px;font-size:23px}
+.tf i{width:64px;height:64px;margin:-32px 0 0 -32px}
+.tf i::after{inset:19px}.tf .rot::after{inset:15px}
+.tfbar{bottom:auto;border-radius:18px;padding:6px}
+.tfbar{z-index:2;scroll-margin:12px}
+.tfbar button{height:64px;padding:0 20px;font-size:22px;border-radius:13px}
+.ctrl{display:grid;gap:4px;width:calc(100vw - 20px);max-width:520px;padding:10px 14px 14px;border-radius:18px;background:#fff}
+.ctrl .hue{min-width:0;min-height:48px;font-size:14px}
+.ctrl .hue>span{flex:none;width:44px;margin:0}
+.ctrl .tx{height:44px;padding:0 10px;font-size:14px}
+.ctrl .hue:first-child{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:12px;background:#eef1ea}
+.ctrl .hue:first-child .tx{height:40px;border-radius:9px;text-decoration:none}
+.ctrl .hue:first-child .tx[aria-pressed=true]{background:#fff}
+.sw{flex:1 1 0;min-width:0;width:auto;height:44px}
+.sw i{width:26px;height:26px;border-radius:13px}
+.pickc{flex:none;height:44px;padding:0 0 0 6px}
+.pickc i{width:26px;height:26px;border-radius:8px}
+.bgs{flex-wrap:nowrap;justify-content:flex-start;gap:4px;margin:0 -14px;padding:4px 14px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.bgs::-webkit-scrollbar{display:none}
+.th{flex:none;width:46px;height:62px;border-radius:10px;margin:0 3px}
+.th img{width:46px;height:62px}
+.th.up{padding:0 14px;font-size:14px;background:#eef1ea}
+.ctrl [data-bgfix]{flex:none}
+.ctrl .btn{min-height:50px;border-radius:13px;font-size:15px;font-weight:600}
+.ctrl [data-kill]{min-height:44px;font-size:14px;color:#a33a35}
+#mock{width:calc(100vw - 20px);max-height:calc(100vh - 20px);padding:16px;overflow:auto}
+#mock .tx{height:44px;padding:0 10px;font-size:14px}
+#mock .mn input{height:46px;max-width:none}
+#mock .mc{display:grid;grid-template-columns:repeat(8,1fr);justify-items:center;gap:8px 4px}
+#mock .mc>span{grid-column:1/-1;justify-self:start}
+#mock .ms{width:34px;height:34px}
+#mock .pk{grid-column:1/-1;justify-self:start;min-height:44px;margin:0}
+#mock .pk input{width:34px;height:34px}
+#mock .mf{display:grid;grid-template-columns:1fr 2fr}
+#mock .mf .btn{min-height:48px;font-size:15px}
+#mock .tip{display:block}
+#help .hb{padding:22px 20px 18px}#help .hf{padding:12px 20px 16px}
+}
+@media (max-width:374px){.sw i,.pickc i{width:20px;height:20px}.pickc{gap:4px;font-size:13px}.ctrl .hue>span{width:38px}}
 </style>
 </head>
 <body>
@@ -232,11 +301,16 @@ button,select,input{font:inherit;color:inherit}
   <div class="note"><h3>이용 안내</h3><p>작성한 내용과 설정은 현재 브라우저에 자동으로 저장돼요. 등록한 이미지는 별도의 서버로 전송되지 않아요. 다른 기기에서도 작업을 이어가고 싶다면 <b>작업 파일로 저장</b> 기능을 이용해 주세요.</p></div></div>
   <div class="hf"><button type="button" class="btn primary" id="helpX" autofocus>시작하기</button></div>
 </dialog>
+<dialog id="shot" aria-label="완성된 이미지">
+  <img id="shotI" alt="완성된 이미지"><p class="tip">이미지를 길게 눌러도 저장할 수 있어요.</p>
+  <div class="mf"><button type="button" class="btn" id="shotX">닫기</button><button type="button" class="btn primary" id="shotS">이미지 저장</button></div>
+</dialog>
 <dialog id="mock" aria-labelledby="mockT">
   <div class="mh"><h2 id="mockT">목업 이미지</h2><div role="group" aria-label="모양"><button type="button" class="tx" data-mk="laptop">노트북</button><button type="button" class="tx" data-mk="float">플로팅</button></div></div>
   <div class="mv"><img id="mockI" alt="목업 미리 보기" hidden><p id="mockP">만드는 중이에요</p></div>
   <label class="mn" id="mockNL"><span>페어명</span><input type="text" id="mockN" maxlength="30" autocomplete="off"></label>
   <div class="mc" role="group" aria-label="목업 배경"><span>배경 색</span><button type="button" class="ms" data-mc="#ffffff" style="background:#ffffff" aria-label="흰색" title="흰색"></button><button type="button" class="ms" data-mc="#e9e4da" style="background:#e9e4da" aria-label="아이보리" title="아이보리"></button><button type="button" class="ms" data-mc="#cfdcc6" style="background:#cfdcc6" aria-label="연두" title="연두"></button><button type="button" class="ms" data-mc="#c5d5ea" style="background:#c5d5ea" aria-label="하늘" title="하늘"></button><button type="button" class="ms" data-mc="#f0cbd5" style="background:#f0cbd5" aria-label="핑크" title="핑크"></button><button type="button" class="ms" data-mc="#cdc4e6" style="background:#cdc4e6" aria-label="보라" title="보라"></button><button type="button" class="ms" data-mc="#5f6f8c" style="background:#5f6f8c" aria-label="남색" title="남색"></button><button type="button" class="ms" data-mc="#24272d" style="background:#24272d" aria-label="검정" title="검정"></button><label class="pk"><input type="color" id="mockC" value="#f3c9d4" aria-label="배경 색 직접 선택">직접 선택</label></div>
+  <p class="tip">이미지를 길게 눌러도 저장할 수 있어요.</p>
   <div class="mf"><button type="button" class="btn" id="mockX">닫기</button><button type="button" class="btn primary" id="mockS" disabled>이미지 저장</button></div>
 </dialog>
 <input id="imgfile" type="file" accept="image/*" hidden>
@@ -299,6 +373,9 @@ const STATS=[["patk","물리 공격력"],["matk","마법 공격력"],["def","방
 const PCT=["hp","mp","crit","speed"];
 const TEXT=["title","name","rank","level","class","guild","server","mate","vow","hp","mp",...STATS.map(s=>s[0]),...SLOTS.map(s=>"i_"+s[0])];
 const fresh=i=>({r:2,text:{},color:THEMES[i%THEMES.length],tone:"light",bg:"plain",logo:true,circle:true,img:{},eq:Object.fromEntries(SLOTS.map(([k])=>[k,{g:null,e:null}]))});
+const phone=matchMedia("(max-width:700px)"),IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),PZ=1.32768;
+/* 휴대폰 배치에서 PC 좌표가 놓이는 자리: 배율 z, 옮김 x,y, 창 크기 w,h */
+const view=s=>!phone.matches?{z:1,x:0,y:0,w:W,h:H}:{...(s.kind==="photo"?{z:PZ,x:24-518*PZ,y:912-62*PZ}:{z:1,x:0,y:0}),w:518,h:$(".card",s.u).offsetHeight||2040};
 let S=[fresh(0),fresh(1)],scale=1,sel=null,pinch=null,pop=null,target=null;
 const say=m=>{$("#status").textContent=m;clearTimeout(say.t);say.t=setTimeout(()=>$("#status").textContent="",5000)}, lim=(n,a,b)=>Math.min(b,Math.max(a,n));
 const opts=l=>l.map(x=>`<option>${x}</option>`).join(""), classOpts=Object.entries(CLASSES).map(([f,l])=>`<optgroup label="${f} 계열">${opts(l)}</optgroup>`).join("");
@@ -462,7 +539,7 @@ $("#imgfile").onchange=e=>{const f=e.target.files[0];if(f&&target)put(target,f)}
 
 /* 장비 칸 설정 */
 function closePop(){if(pop){$(".pop",pop.u).hidden=true;pop=null}}
-function openPop(u,c,k){deselect();closePop();pop={u,c,k};const i=SLOTS.findIndex(s=>s[0]===k),p=$(".pop",u),q=c.eq[k];p.hidden=false;p.style.left="172px";p.style.top=Math.min(540+i*64,916-262)+"px";
+function openPop(u,c,k){deselect();closePop();pop={u,c,k};const i=SLOTS.findIndex(s=>s[0]===k),p=$(".pop",u),q=c.eq[k];p.hidden=false;p.style.left="172px";const place2=()=>{const q0=$(`[data-eq="${k}"]`,u).getBoundingClientRect(),q1=$(".card",u).getBoundingClientRect();return(q0.bottom-q1.top)/scale+10};p.style.top=(phone.matches?place2():Math.min(540+i*64,916-262))+"px";
   p.innerHTML=`<b>${SLOTS[i][1]}${k==="weapon"&&WEAPONS[c.text.class]?" · "+WEAPONS[c.text.class]:""}</b><div class="gr">${GRADE.map((g,n)=>`<button type="button" data-g="${n}" aria-pressed="${n===rate(c,k)}" style="background:${mix(g[1],WH,.6)}">${g[0]}</button>`).join("")}</div><label>강화 +<input type="number" min="0" max="20" value="${q.e??""}" placeholder="${enh({...c,eq:{...c.eq,[k]:{g:1,e:null}}},k)}" data-e></label><div class="im"><button type="button" data-eo>완료</button></div>`}
 
 function build(){$("#mockN").value=S.find(c=>c.pair)?.pair||"";sel=null;pop=null;const root=$("#cards");root.textContent="";S.forEach(c=>{const u=document.createElement("section");u.className="unit";u.innerHTML=tpl();root.append(u);
@@ -485,8 +562,9 @@ function pickBox(u,c,kind){deselect();if(!c.img[kind])return;sel={u,c,kind,m:c.i
     [[-1,-1],[1,-1],[1,1],[-1,1]].map(h=>`<b data-r="${h}"></b>`).join("")+`<i class="rot" data-r="0,-1" title="회전"></i>`+
     [[-1,-1],[0,-1],[1,-1],[1,0],[1,1],[0,1],[-1,1],[-1,0]].map(h=>`<i data-h="${h}"></i>`).join("")+
     `<div class="tfbar">${kind!=="body"?'<button type="button" data-tf="fill">꽉 채우기</button>':'<button type="button" data-tf="reset">원래대로</button>'}<button type="button" data-tf="swap">교체</button><button type="button" data-tf="del">삭제</button><button type="button" data-tf="ok">완료</button></div>`;
-  drawBox()}
-function drawBox(){const g=$(".tf",sel.u),t=sel.m.t,at=(hx,hy,out=0)=>{const l=turn(hx*(t.w/2+out),hy*(t.h/2+out),t.r);return[t.x+l[0],t.y+l[1]]};
+  drawBox();if(phone.matches)$(".tfbar",g).scrollIntoView({block:"nearest",behavior:"smooth"})}
+function drawBox(){const g=$(".tf",sel.u),t=sel.m.t,V=view(sel),W=V.w,H=V.h,at=(hx,hy,out=0)=>{const l=turn(hx*(t.w/2+out),hy*(t.h/2+out),t.r);return[V.x+(t.x+l[0])*V.z,V.y+(t.y+l[1])*V.z]};
+  $(".tfbar",g).style.top=phone.matches?(sel.kind==="photo"?912+124*PZ:-6)+"px":"";
   const M=innerWidth<=700?4:18, inside=([x,y])=>[lim(x,-M,W+M),lim(y,-M,H+M)];   /* 상자가 카드보다 커도 조절점은 손이 닿는 곳에 둔다 */
   const P=[at(-1,-1),at(1,-1),at(1,1),at(-1,1)];
   /* 화면 밖으로 넘치지 않게 외곽선을 카드 둘레에서 자른다 */
@@ -500,8 +578,8 @@ function drawBox(){const g=$(".tf",sel.u),t=sel.m.t,at=(hx,hy,out=0)=>{const l=t
   const top=inside(at(0,-1)),up=turn(0,-1,t.r);let R=[top[0]+up[0]*58,top[1]+up[1]*58];if(R[1]<-M||R[1]>H+M||R[0]<-M||R[0]>W+M)R=[top[0]-up[0]*58,top[1]-up[1]*58];put($(".rot",g),R)}
 /* mode: move | turn | [hx,hy] */
 function dragBox(e,el,mode){const t=sel.m.t,R=AREA[sel.kind],s0={...t},X=e.clientX,Y=e.clientY;el.setPointerCapture(e.pointerId);
-  const r0=$(".card",sel.u).getBoundingClientRect(),cx=r0.left+t.x*scale,cy=r0.top+t.y*scale,a0=Math.atan2(Y-cy,X-cx);
-  const mv=v=>{if(v.pointerId!==e.pointerId||pinch||!sel)return;const dx=(v.clientX-X)/scale,dy=(v.clientY-Y)/scale;
+  const r0=$(".card",sel.u).getBoundingClientRect(),V=view(sel),k=scale*V.z,cx=r0.left+(V.x+t.x*V.z)*scale,cy=r0.top+(V.y+t.y*V.z)*scale,a0=Math.atan2(Y-cy,X-cx);
+  const mv=v=>{if(v.pointerId!==e.pointerId||pinch||!sel)return;const dx=(v.clientX-X)/k,dy=(v.clientY-Y)/k;
     if(v.pointerType==="mouse"&&!v.buttons)return up(v);if(mode==="move"){let mx=dx,my=dy;if(v.shiftKey)Math.abs(dx)>Math.abs(dy)?my=0:mx=0;t.x=lim(s0.x+mx,R.x-s0.w/2+30,R.x+R.w-30+s0.w/2);t.y=lim(s0.y+my,R.y-s0.h/2+30,R.y+R.h-30+s0.h/2);if(sel.kind==="body"){t.x=lim(t.x,R.x,R.x+R.w);t.y=lim(t.y,R.y,R.y+R.h);if(Math.abs(t.x-R.x-R.w/2)<9)t.x=R.x+R.w/2}}
     else if(mode==="turn"){let a=s0.r+(Math.atan2(v.clientY-cy,v.clientX-cx)-a0)*180/Math.PI;a=((a+180)%360+360)%360-180;if(v.shiftKey)a=Math.round(a/15)*15;else for(const n of [-180,-90,0,90,180])if(Math.abs(a-n)<2.5)a=n===-180?180:n;t.r=a}
     else{const [hx,hy]=mode,[lx,ly]=turn(dx,dy,-s0.r),mid=v.altKey?2:1;let w=s0.w+hx*lx*mid,h=s0.h+hy*ly*mid;
@@ -552,6 +630,11 @@ const safe=s=>(s||"").replace(/[\\/:*?"<>|\n]+/g," ").trim().slice(0,40);
 async function shoot(us){await new Promise(r=>setTimeout(r,120));await ready;await document.fonts.ready;const cs=[];
     for(const u of us){u.classList.add("export");await Promise.all($$("img",u).map(i=>i.decode().catch(()=>{})));try{cs.push(await html2canvas($(".frame",u),{scale:2,backgroundColor:null,windowWidth:1900,logging:false,onclone:d=>$$(".frame",d).forEach(x=>x.style.zoom=1)}))}finally{u.classList.remove("export")}}
   return cs}
+/* 휴대폰 저장: 완성된 그림을 먼저 보여 준다. 아이폰은 공유 창에서 사진으로 저장 */
+async function keep(b,n){if(IOS){const f=new File([b],n,{type:"image/png"});if(navigator.canShare?.({files:[f]}))try{return await navigator.share({files:[f]})}catch(e){if(e.name==="AbortError")return}}down(b,n)}
+let shot=null;
+function reveal(b,n){if(shot)URL.revokeObjectURL(shot.url);shot={b,n,url:URL.createObjectURL(b)};$("#shotI").src=shot.url;$("#shot").showModal()}
+$("#shotX").onclick=()=>$("#shot").close();$("#shotS").onclick=()=>keep(shot.b,shot.n);
 /* ── 목업: 찍어 둔 카드를 노트북 화면이나 배경 위에 띄운다 (3000 x 2000) ── */
 const MW=3000,MH=2000;
 const rr=(x,X,Y,w,h,r)=>{x.beginPath();x.roundRect(X,Y,w,h,r)};
@@ -641,11 +724,11 @@ $$("[data-mc]").forEach(b=>b.onclick=()=>{mk.color=b.dataset.mc;drawMock()});
 $("#mockN").oninput=()=>{$("#mockS").disabled=true;S.forEach(c=>c.pair=$("#mockN").value);touch();clearTimeout(mk.t);mk.t=setTimeout(drawMock,350)};
 $("#mockC").oninput=e=>{$("#mockS").disabled=true;mk.color=e.target.value;clearTimeout(mk.t);mk.t=setTimeout(drawMock,180)};
 $("#mockX").onclick=()=>$("#mock").close();$("#mock").addEventListener("close",()=>{mk.n++;mk.cs=null});
-$("#mockS").onclick=()=>{if(mk.blob)down(mk.blob,(mk.kind==="laptop"?"아르케 페어틀 노트북":"아르케 페어틀 플로팅")+" 목업.png")};
+$("#mockS").onclick=()=>{if(mk.blob)(phone.matches?keep:down)(mk.blob,(mk.kind==="laptop"?"아르케 페어틀 노트북":"아르케 페어틀 플로팅")+" 목업.png")};
 async function png(us,btn){if(!window.html2canvas)return say("저장 기능을 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.");const label=btn.textContent;btn.disabled=true;btn.textContent="만드는 중";deselect();closePop();document.activeElement?.blur();
   try{const cs=await shoot(us);
-    let out=cs[0];if(cs.length>1){const n=Math.min(cs.length,3),w=cs[0].width,h=cs[0].height;out=document.createElement("canvas");out.width=w*n;out.height=h*Math.ceil(cs.length/n);const x=out.getContext("2d");cs.forEach((c,i)=>x.drawImage(c,i%n*w,Math.floor(i/n)*h))}
-    const b=await new Promise(r=>out.toBlob(r,"image/png"));if(!b)throw 0;down(b,(us.length>1?"아르케 페어틀 모음":(safe(cardOf(us[0]).text.name)||"캐릭터")+" 페어틀")+".png");
+    let out=cs[0];if(cs.length>1){const n=Math.min(cs.length,3),rows=Math.ceil(cs.length/n),/* 아이폰은 1600만 화소가 넘는 그림을 못 만든다 */z=IOS?Math.min(1,Math.sqrt(16e6/(cs[0].width*n*cs[0].height*rows))):1,w=Math.floor(cs[0].width*z),h=Math.floor(cs[0].height*z);out=document.createElement("canvas");out.width=w*n;out.height=h*rows;const x=out.getContext("2d");cs.forEach((c,i)=>x.drawImage(c,i%n*w,Math.floor(i/n)*h,w,h));}
+    const b=await new Promise(r=>out.toBlob(r,"image/png"));if(!b)throw 0;(phone.matches?reveal:down)(b,(us.length>1?"아르케 페어틀 모음":(safe(cardOf(us[0]).text.name)||"캐릭터")+" 페어틀")+".png");
   }catch(e){console.error(e);say("이미지를 만들지 못했어요. 컴퓨터의 크롬이나 엣지에서 다시 시도해 주세요.")}btn.disabled=false;btn.textContent=label}
 $("#all").onclick=e=>png($$(".unit"),e.currentTarget);
 $("#add").onclick=()=>{if(S.length>=6)return say("캐릭터는 6명까지 만들 수 있어요.");S.push(fresh(S.length));build();touch();$$(".unit").at(-1).scrollIntoView({block:"center"})};
@@ -656,7 +739,10 @@ function clean(a){if(!Array.isArray(a)||!a.length)throw 0;return a.slice(0,6).ma
   if(o.r===2&&/^#[0-9a-f]{6}$/i.test(o.color))n.color=o.color;if(o.tone==="dark")n.tone="dark";if(Object.hasOwn(SCENES,o.bg)||o.bg==="mine")n.bg=o.bg;if(o.logo===false)n.logo=false;if(o.pair)n.pair=String(o.pair).slice(0,30);if(o.circle===false||(o.circle==null&&o.bg==="mine"))n.circle=false;for(const [k] of SLOTS){const q=o.eq?.[k];if(q){n.eq[k]={g:q.g==null||o.r!==2?null:lim(Math.round(+q.g)||0,0,4),e:o.r===2?(q.e==null?null:lim(Math.round(+q.e)||0,0,20)):(+q.e||null)}}}
   for(const k of ["photo","body","bg"]){const m=o.img?.[k],t=m?.t;if(m&&okImg(m.src)&&m.w>0&&m.h>0){const g=n.img[k]={src:m.src,w:+m.w,h:+m.h};g.t=o.r===2&&t&&["x","y","w","h","r"].every(q=>Number.isFinite(+t[q]))&&t.w>0&&t.h>0?{x:+t.x,y:+t.y,w:+t.w,h:+t.h,r:+t.r}:homeBox(g,k);const a=AREA[k];if(g.t.x<a.x||g.t.x>a.x+a.w||g.t.y<a.y||g.t.y>a.y+a.h)g.t=homeBox(g,k)}}return n})}
 $("#jsonfile").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const o=JSON.parse(await f.text());if(o.v!=="window1")throw 0;S=clean(o.cards);build();touch();}catch{say("페어틀 작업 파일이 아니에요. 이 페이지의 ‘작업 파일로 저장’으로 만든 파일을 골라 주세요.")}};
-function resize(){scale=Math.min(.74,(document.documentElement.clientWidth-24)/940);$$(".frame").forEach(f=>f.style.zoom=scale)}
+function resize(){const w=document.documentElement.clientWidth;scale=phone.matches?Math.min(1,(w-20)/518):Math.min(.74,(w-24)/940);$$(".frame").forEach(f=>f.style.zoom=scale);if(sel)drawBox()}
+phone.addEventListener("change",()=>{deselect();closePop();resize();fitAll()});
+/* 아이폰에서 글자 칸을 누를 때 화면이 멋대로 확대되지 않게 */
+if(IOS)$("meta[name=viewport]").content+=", maximum-scale=1";
 /* 처음 온 사람에게만 사용법을 띄운다 */
 const help=$("#help"),openHelp=()=>{deselect();closePop();ready.then(()=>$("#helpL").src=tinted("logo","#6f835f"));if(!help.open)help.showModal()};
 $("#how").onclick=openHelp;$("#helpX").onclick=()=>help.close();
