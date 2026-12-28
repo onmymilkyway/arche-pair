@@ -47,7 +47,7 @@ button,select,input{font:inherit;color:inherit}
 .tx[aria-pressed=true]{color:#1d211c;font-weight:700;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
 
 /* ── 창 (900 x 916) ── */
-.frame{width:940px;padding:14px 20px 44px}
+.frame{flex:none;width:940px;padding:14px 20px 44px;transform-origin:0 0}
 .card{position:relative;width:900px;height:916px;border-radius:22px;background:var(--rim);color:var(--fg);font-size:15px;box-shadow:0 18px 40px rgba(38,46,36,.2)}
 .shell{position:absolute;inset:3px;border-radius:19px;background:var(--shell)}
 .top{position:absolute;left:28px;right:28px;top:3px;height:56px;display:flex;align-items:center;gap:9px;font-size:16px;font-weight:600;letter-spacing:-.01em;color:var(--sub)}
@@ -643,7 +643,7 @@ document.addEventListener("pointerdown",e=>{if(sel&&!e.target.closest(".hold.has
 function down(b,n){const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),20000)}
 const safe=s=>(s||"").replace(/[\\/:*?"<>|\n]+/g," ").trim().slice(0,40);
 async function shoot(us){await new Promise(r=>setTimeout(r,120));await ready;await document.fonts.ready;const cs=[];
-    for(const u of us){u.classList.add("export");await Promise.all($$("img",u).map(i=>i.decode().catch(()=>{})));try{cs.push(await html2canvas($(".frame",u),{scale:2,backgroundColor:null,windowWidth:1900,logging:false,onclone:d=>$$(".frame",d).forEach(x=>x.style.zoom=1)}))}finally{u.classList.remove("export")}}
+    for(const u of us){u.classList.add("export");await Promise.all($$("img",u).map(i=>i.decode().catch(()=>{})));try{cs.push(await html2canvas($(".frame",u),{scale:2,backgroundColor:null,windowWidth:1900,logging:false,onclone:d=>$$(".frame",d).forEach(x=>{x.style.transform="none";x.style.margin="0"})}))}finally{u.classList.remove("export")}}
   return cs}
 /* 휴대폰 저장: 완성된 그림을 먼저 보여 준다. 아이폰은 공유 창에서 사진으로 저장 */
 async function keep(b,n){if(IOS){const f=new File([b],n,{type:"image/png"});if(navigator.canShare?.({files:[f]}))try{return await navigator.share({files:[f]})}catch(e){if(e.name==="AbortError")return}}down(b,n)}
@@ -754,7 +754,9 @@ function clean(a){if(!Array.isArray(a)||!a.length)throw 0;return a.slice(0,6).ma
   if(o.r===2&&/^#[0-9a-f]{6}$/i.test(o.color))n.color=o.color;if(o.tone==="dark")n.tone="dark";if(Object.hasOwn(SCENES,o.bg)||o.bg==="mine")n.bg=o.bg;if(o.logo===false)n.logo=false;if(o.pair)n.pair=String(o.pair).slice(0,30);if(o.circle===false||(o.circle==null&&o.bg==="mine"))n.circle=false;for(const [k] of SLOTS){const q=o.eq?.[k];if(q){n.eq[k]={g:q.g==null||o.r!==2?null:lim(Math.round(+q.g)||0,0,4),e:o.r===2?(q.e==null?null:lim(Math.round(+q.e)||0,0,20)):(+q.e||null)}}}
   for(const k of ["photo","body","bg"]){const m=o.img?.[k],t=m?.t;if(m&&okImg(m.src)&&m.w>0&&m.h>0){const g=n.img[k]={src:m.src,w:+m.w,h:+m.h};g.t=o.r===2&&t&&["x","y","w","h","r"].every(q=>Number.isFinite(+t[q]))&&t.w>0&&t.h>0?{x:+t.x,y:+t.y,w:+t.w,h:+t.h,r:+t.r}:homeBox(g,k);const a=AREA[k];if(g.t.x<a.x||g.t.x>a.x+a.w||g.t.y<a.y||g.t.y>a.y+a.h)g.t=homeBox(g,k)}}return n})}
 $("#jsonfile").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const o=JSON.parse(await f.text());if(o.v!=="window1")throw 0;S=clean(o.cards);build();touch();}catch{say("페어틀 작업 파일이 아니에요. 이 페이지의 ‘작업 파일로 저장’으로 만든 파일을 골라 주세요.")}};
-function resize(){const w=document.documentElement.clientWidth;scale=phone.matches?Math.min(1,(w-12)/900):Math.min(.74,(w-24)/940);$$(".frame").forEach(f=>f.style.zoom=scale);if(sel)drawBox()}
+function resize(){const w=document.documentElement.clientWidth;scale=phone.matches?Math.min(1,(w-12)/900):Math.min(.74,(w-24)/940);
+  /* zoom은 아이폰 사파리에서 글자가 줄지 않아서, 통째로 줄이는 transform을 쓰고 남는 자리는 여백으로 당긴다 */
+  $$(".frame").forEach(f=>{f.style.transform=`scale(${scale})`;f.style.marginRight=-f.offsetWidth*(1-scale)+"px";f.style.marginBottom=-f.offsetHeight*(1-scale)+"px"});if(sel)drawBox()}
 phone.addEventListener("change",()=>{deselect();closePop();resize();fitAll();editable()});
 /* 아이폰에서 글자 칸을 누를 때 화면이 멋대로 확대되지 않게 */
 if(IOS)$("meta[name=viewport]").content+=", maximum-scale=1";
