@@ -173,6 +173,11 @@ button,select,input{font:inherit;color:inherit}
 #mock .mv p{position:absolute;inset:0;display:grid;place-items:center;margin:0;font-size:14px;color:#565d51}
 #mock .mv p.over{background:rgba(250,251,249,.55)}
 #mock .mv p[hidden]{display:none}
+#mock .mn{display:flex;align-items:center;gap:12px;margin-top:14px;font-size:14px}
+#mock .mn[hidden]{display:none}
+#mock .mn span{flex:none;min-width:44px;color:#565d51}
+#mock .mn input{flex:1;min-width:0;max-width:340px;height:38px;padding:0 12px;border:1px solid #c9cfc3;border-radius:9px;background:#fff;color:#1d211c;font:inherit}
+#mock .mn input::placeholder{color:#767d70}
 #mock .mc{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;font-size:14px}
 #mock .mc>span{color:#565d51;margin-right:2px}
 #mock .ms{width:30px;height:30px;padding:0;border:1px solid rgba(30,36,28,.22);border-radius:50%;cursor:pointer}
@@ -230,6 +235,7 @@ button,select,input{font:inherit;color:inherit}
 <dialog id="mock" aria-labelledby="mockT">
   <div class="mh"><h2 id="mockT">목업 이미지</h2><div role="group" aria-label="모양"><button type="button" class="tx" data-mk="laptop">노트북</button><button type="button" class="tx" data-mk="float">플로팅</button></div></div>
   <div class="mv"><img id="mockI" alt="목업 미리 보기" hidden><p id="mockP">만드는 중이에요</p></div>
+  <label class="mn" id="mockNL"><span>페어명</span><input type="text" id="mockN" maxlength="30" autocomplete="off"></label>
   <div class="mc" role="group" aria-label="목업 배경"><span>배경 색</span><button type="button" class="ms" data-mc="#ffffff" style="background:#ffffff" aria-label="흰색" title="흰색"></button><button type="button" class="ms" data-mc="#e9e4da" style="background:#e9e4da" aria-label="아이보리" title="아이보리"></button><button type="button" class="ms" data-mc="#cfdcc6" style="background:#cfdcc6" aria-label="연두" title="연두"></button><button type="button" class="ms" data-mc="#c5d5ea" style="background:#c5d5ea" aria-label="하늘" title="하늘"></button><button type="button" class="ms" data-mc="#f0cbd5" style="background:#f0cbd5" aria-label="핑크" title="핑크"></button><button type="button" class="ms" data-mc="#cdc4e6" style="background:#cdc4e6" aria-label="보라" title="보라"></button><button type="button" class="ms" data-mc="#5f6f8c" style="background:#5f6f8c" aria-label="남색" title="남색"></button><button type="button" class="ms" data-mc="#24272d" style="background:#24272d" aria-label="검정" title="검정"></button><label class="pk"><input type="color" id="mockC" value="#f3c9d4" aria-label="배경 색 직접 선택">직접 선택</label></div>
   <div class="mf"><button type="button" class="btn" id="mockX">닫기</button><button type="button" class="btn primary" id="mockS" disabled>이미지 저장</button></div>
 </dialog>
@@ -459,7 +465,7 @@ function closePop(){if(pop){$(".pop",pop.u).hidden=true;pop=null}}
 function openPop(u,c,k){deselect();closePop();pop={u,c,k};const i=SLOTS.findIndex(s=>s[0]===k),p=$(".pop",u),q=c.eq[k];p.hidden=false;p.style.left="172px";p.style.top=Math.min(540+i*64,916-262)+"px";
   p.innerHTML=`<b>${SLOTS[i][1]}${k==="weapon"&&WEAPONS[c.text.class]?" · "+WEAPONS[c.text.class]:""}</b><div class="gr">${GRADE.map((g,n)=>`<button type="button" data-g="${n}" aria-pressed="${n===rate(c,k)}" style="background:${mix(g[1],WH,.6)}">${g[0]}</button>`).join("")}</div><label>강화 +<input type="number" min="0" max="20" value="${q.e??""}" placeholder="${enh({...c,eq:{...c.eq,[k]:{g:1,e:null}}},k)}" data-e></label><div class="im"><button type="button" data-eo>완료</button></div>`}
 
-function build(){sel=null;pop=null;const root=$("#cards");root.textContent="";S.forEach(c=>{const u=document.createElement("section");u.className="unit";u.innerHTML=tpl();root.append(u);
+function build(){$("#mockN").value=S.find(c=>c.pair)?.pair||"";sel=null;pop=null;const root=$("#cards");root.textContent="";S.forEach(c=>{const u=document.createElement("section");u.className="unit";u.innerHTML=tpl();root.append(u);
   $$("[data-t]",u).forEach(e=>{e.textContent=c.text[e.dataset.t]||"";e.contentEditable="true";e.spellcheck=false;e.setAttribute("role","textbox");e.setAttribute("aria-label",e.previousElementSibling?.textContent||e.dataset.ph||e.parentNode.firstChild.textContent)});
   $$("[data-v]",u).forEach(e=>{const k=e.dataset.v;e.textContent=c.text[k]||"";$(`[data-choose="${k}"]`,u).value=c.text[k]||""});
   paint(u,c);gear(u,c);boxes(u,c);
@@ -608,7 +614,7 @@ async function mockup(kind,cs,cards){const o=document.createElement("canvas");o.
     rr(y,5,5,LW-10,LH-10,52);y.fillStyle="#0b0c0e";y.fill();
     const B=36,sx=B,sy=B,sw=LW-B*2,sh=LH-B*2-14;y.save();rr(y,sx,sy,sw,sh,[26,26,10,10]);y.clip();await wall(y,cards[0],sx,sy,sw,sh,15);
     if(!pk){y.fillStyle=rgA(mix(m,WH,.6),.16);y.fillRect(sx,sy,sw,sh)}
-    const dkM=pk&&lum(pk)<.3;y.fillStyle=`rgba(255,255,255,${dkM?.12:.36})`;y.fillRect(sx,sy,sw,46);y.fillStyle=dkM?"#ffffff":"#1c211b";y.textBaseline="middle";y.font='700 23px "Pretendard Variable",Pretendard,"Noto Sans KR",sans-serif';y.fillText("ARCHE ONLINE",sx+40,sy+24);y.font='500 23px "Pretendard Variable",Pretendard,"Noto Sans KR",sans-serif';y.textAlign="right";y.fillText("아르케 페어틀",sx+sw-40,sy+24);y.textAlign="left";
+    const dkM=pk&&lum(pk)<.3;y.fillStyle=`rgba(255,255,255,${dkM?.12:.36})`;y.fillRect(sx,sy,sw,46);y.fillStyle=dkM?"#ffffff":"#1c211b";y.textBaseline="middle";y.font='700 23px "Pretendard Variable",Pretendard,"Noto Sans KR",sans-serif';y.fillText("ARCHE ONLINE",sx+40,sy+24);y.font='500 23px "Pretendard Variable",Pretendard,"Noto Sans KR",sans-serif';y.textAlign="right";y.fillText(pairName(),sx+sw-40,sy+24,sw*.6);y.textAlign="left";
     for(const q of spread(cs,sx,sy+50,sw,sh-54,q1(cs.length)))y.drawImage(fitTo(q.c,q.w*K),q.x,q.y+4,q.w,q.h);
     y.fillStyle=lg(y,sx,sy,sx+sw,sy+sh*.8,[0,"rgba(255,255,255,0)"],[.62,"rgba(255,255,255,0)"],[.622,"rgba(255,255,255,.05)"],[1,"rgba(255,255,255,.16)"]);y.fillRect(sx,sy,sw,sh);y.restore();
     y.fillStyle="#23272c";y.beginPath();y.arc(LW/2,B/2+3,6,0,7);y.fill();y.fillStyle="#3f5670";y.beginPath();y.arc(LW/2,B/2+3,2.6,0,7);y.fill();
@@ -622,15 +628,18 @@ async function mockup(kind,cs,cards){const o=document.createElement("canvas");o.
       x.save();x.translate(cx,cy);x.save();x.shadowColor="rgba(22,30,44,.42)";x.shadowBlur=110;x.shadowOffsetY=56;x.fillStyle="#8a93a0";rr(x,-q.w*.45,-q.h*.455,q.w*.9,q.h*.88,30);x.fill();x.restore();x.drawImage(fitTo(q.c,q.w),-q.w/2,-q.h/2,q.w,q.h);x.restore()})}
   return o}
 const q1=n=>n===1?10:n<4?6:0;
+/* 노트북 화면 위쪽 이름: 페어명, 없으면 닉네임, 그것도 없으면 사이트 이름 */
+const autoName=()=>(mk.cards||[]).map(c=>(c.text.name||"").trim()).filter(Boolean).join(" & ")||"아르케 페어틀",pairName=()=>$("#mockN").value.trim()||autoName();
 let mk={kind:"laptop",color:"#c5d5ea",cs:null,cards:null,blob:null,n:0};
-async function drawMock(){const n=++mk.n,I=$("#mockI"),P=$("#mockP"),B=$("#mockS");B.disabled=true;P.hidden=false;P.textContent="만드는 중이에요";if(!mk.cs)I.hidden=true;P.classList.toggle("over",!I.hidden);$$("[data-mc]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mc===mk.color));$("#mock .pk").classList.toggle("on",!!mk.color&&!$$("[data-mc]").some(b=>b.dataset.mc===mk.color));$$("[data-mk]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mk===mk.kind));
-  try{await new Promise(r=>setTimeout(r,60));if(!mk.cs){const used=$$(".unit").filter((u,k)=>S[k].text.name||S[k].img.body||S[k].img.photo||S[k].img.bg),us=used.length?used:$$(".unit").slice(0,1);mk.cards=us.map(cardOf);mk.cs=await shoot(us)}
+async function drawMock(){const n=++mk.n,I=$("#mockI"),P=$("#mockP"),B=$("#mockS");B.disabled=true;$("#mockNL").hidden=mk.kind!=="laptop";P.hidden=false;P.textContent="만드는 중이에요";if(!mk.cs)I.hidden=true;P.classList.toggle("over",!I.hidden);$$("[data-mc]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mc===mk.color));$("#mock .pk").classList.toggle("on",!!mk.color&&!$$("[data-mc]").some(b=>b.dataset.mc===mk.color));$$("[data-mk]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mk===mk.kind));
+  try{await new Promise(r=>setTimeout(r,60));if(!mk.cs){const used=$$(".unit").filter((u,k)=>S[k].text.name||S[k].img.body||S[k].img.photo||S[k].img.bg),us=used.length?used:$$(".unit").slice(0,1);mk.cards=us.map(cardOf);$("#mockN").placeholder=autoName();mk.cs=await shoot(us)}
     const o=await mockup(mk.kind,mk.cs,mk.cards),b=await new Promise(r=>o.toBlob(r,"image/png"));if(n!==mk.n)return;if(!b)throw 0;mk.blob=b;if(mk.url)URL.revokeObjectURL(mk.url);I.src=mk.url=URL.createObjectURL(b);await I.decode();I.hidden=false;P.hidden=true;B.disabled=false
   }catch(e){console.error(e);if(n===mk.n)P.textContent="목업을 만들지 못했어요. 컴퓨터의 크롬이나 엣지에서 다시 시도해 주세요."}}
 $("#mockB").onclick=()=>{if(!window.html2canvas)return say("저장 기능을 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.");deselect();closePop();document.activeElement?.blur();mk.cs=null;$("#mock").showModal();drawMock()};
 $$("[data-mk]").forEach(b=>b.onclick=()=>{if(mk.kind===b.dataset.mk)return;mk.kind=b.dataset.mk;drawMock()});
 $$("[data-mc]").forEach(b=>b.onclick=()=>{mk.color=b.dataset.mc;drawMock()});
-$("#mockC").oninput=e=>{mk.color=e.target.value;clearTimeout(mk.t);mk.t=setTimeout(drawMock,180)};
+$("#mockN").oninput=()=>{$("#mockS").disabled=true;S.forEach(c=>c.pair=$("#mockN").value);touch();clearTimeout(mk.t);mk.t=setTimeout(drawMock,350)};
+$("#mockC").oninput=e=>{$("#mockS").disabled=true;mk.color=e.target.value;clearTimeout(mk.t);mk.t=setTimeout(drawMock,180)};
 $("#mockX").onclick=()=>$("#mock").close();$("#mock").addEventListener("close",()=>{mk.n++;mk.cs=null});
 $("#mockS").onclick=()=>{if(mk.blob)down(mk.blob,(mk.kind==="laptop"?"아르케 페어틀 노트북":"아르케 페어틀 플로팅")+" 목업.png")};
 async function png(us,btn){if(!window.html2canvas)return say("저장 기능을 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.");const label=btn.textContent;btn.disabled=true;btn.textContent="만드는 중";deselect();closePop();document.activeElement?.blur();
@@ -644,7 +653,7 @@ $("#save").onclick=()=>{down(new Blob([JSON.stringify({v:"window1",cards:S})],{t
 $("#load").onclick=()=>{$("#jsonfile").value="";$("#jsonfile").click()};
 const okImg=s=>typeof s==="string"&&/^data:image\/(webp|png|jpeg);base64,[\w+/=]+$/.test(s);
 function clean(a){if(!Array.isArray(a)||!a.length)throw 0;return a.slice(0,6).map((o,i)=>{const n=fresh(i);for(const k of TEXT)if(o.text?.[k]!=null)n.text[k]=String(o.text[k]).slice(0,200);if(!n.text.def&&o.text?.pdef)n.text.def=String(o.text.pdef).slice(0,40);for(const k of ["hp","mp"])if(!/%\s*$/.test(n.text[k]||""))delete n.text[k];if(!family.has(n.text.class))n.text.class="";if(!SERVERS.includes(n.text.server))n.text.server="";
-  if(o.r===2&&/^#[0-9a-f]{6}$/i.test(o.color))n.color=o.color;if(o.tone==="dark")n.tone="dark";if(Object.hasOwn(SCENES,o.bg)||o.bg==="mine")n.bg=o.bg;if(o.logo===false)n.logo=false;if(o.circle===false||(o.circle==null&&o.bg==="mine"))n.circle=false;for(const [k] of SLOTS){const q=o.eq?.[k];if(q){n.eq[k]={g:q.g==null||o.r!==2?null:lim(Math.round(+q.g)||0,0,4),e:o.r===2?(q.e==null?null:lim(Math.round(+q.e)||0,0,20)):(+q.e||null)}}}
+  if(o.r===2&&/^#[0-9a-f]{6}$/i.test(o.color))n.color=o.color;if(o.tone==="dark")n.tone="dark";if(Object.hasOwn(SCENES,o.bg)||o.bg==="mine")n.bg=o.bg;if(o.logo===false)n.logo=false;if(o.pair)n.pair=String(o.pair).slice(0,30);if(o.circle===false||(o.circle==null&&o.bg==="mine"))n.circle=false;for(const [k] of SLOTS){const q=o.eq?.[k];if(q){n.eq[k]={g:q.g==null||o.r!==2?null:lim(Math.round(+q.g)||0,0,4),e:o.r===2?(q.e==null?null:lim(Math.round(+q.e)||0,0,20)):(+q.e||null)}}}
   for(const k of ["photo","body","bg"]){const m=o.img?.[k],t=m?.t;if(m&&okImg(m.src)&&m.w>0&&m.h>0){const g=n.img[k]={src:m.src,w:+m.w,h:+m.h};g.t=o.r===2&&t&&["x","y","w","h","r"].every(q=>Number.isFinite(+t[q]))&&t.w>0&&t.h>0?{x:+t.x,y:+t.y,w:+t.w,h:+t.h,r:+t.r}:homeBox(g,k);const a=AREA[k];if(g.t.x<a.x||g.t.x>a.x+a.w||g.t.y<a.y||g.t.y>a.y+a.h)g.t=homeBox(g,k)}}return n})}
 $("#jsonfile").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const o=JSON.parse(await f.text());if(o.v!=="window1")throw 0;S=clean(o.cards);build();touch();}catch{say("페어틀 작업 파일이 아니에요. 이 페이지의 ‘작업 파일로 저장’으로 만든 파일을 골라 주세요.")}};
 function resize(){scale=Math.min(.74,(document.documentElement.clientWidth-24)/940);$$(".frame").forEach(f=>f.style.zoom=scale)}
